@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Calzado Outdoor - Branchos</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 30px; background: #f4f6f8; }
+    .caja { max-width: 900px; margin: auto; background: #fff; padding: 20px; border-radius: 8px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+    th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+    th { background: #1f2937; color: #fff; }
+  </style>
+</head>
+<body>
+  <div class="caja">
+    <h1>Calzado Outdoor — Tiendas Branchos</h1>
+    <p>Datos extraídos con Web Scraping y desplegados automáticamente con GitHub Actions.</p>
+    <div id="tabla">Cargando datos...</div>
+  </div>
+
+  <script>
+    fetch("productos_branchos_todas_las_paginas.csv")
+      .then(res => res.text())
+      .then(texto => {
+        const filas = texto.replace(/^\uFEFF/, "").trim().split(/\r?\n/);
+        const encabezados = filas[0].split(";");
+        let html = "<table><thead><tr>";
+        encabezados.forEach(h => html += `<th>${h}</th>`);
+        html += "</tr></thead><tbody>";
+
+        for (let i = 1; i < filas.length; i++) {
+          const celdas = filas[i].split(";");
+          html += "<tr>";
+          celdas.forEach(c => html += `<td>${c}</td>`);
+          html += "</tr>";
+        }
+        html += "</tbody></table>";
+        document.getElementById("tabla").innerHTML = html;
+      })
+      .catch(() => {
+        document.getElementById("tabla").innerHTML = "No se pudieron cargar los datos.";
+      });
+  </script>
+</body>
+</html>
